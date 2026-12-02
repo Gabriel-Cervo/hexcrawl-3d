@@ -205,4 +205,33 @@ describe('Integridade do Mapa Gerado dos Vosges', () => {
     expect(byKey.get('-1,2')?.title).toBe('Trilha da Caçada');
     expect(byKey.get('1,3')?.title).toBe('Ruínas de Monet');
   });
+
+  it('aplica as boas práticas de World Design (zero hexes vazios e colinas em degraus >= 2)', () => {
+    const byKey = new Map(vosgesMap.hexes.map((h) => [hexKey(h.q, h.r), h]));
+    const dirs = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [1, -1],
+      [-1, 1],
+    ];
+
+    for (const hex of vosgesMap.hexes) {
+      if (!hex.poiModel && hex.baseTile === 'grass') {
+        expect(hex.terrainFeature, `Hex (${hex.q},${hex.r}) vazio sem decoração`).toBeTruthy();
+
+        const hasSteepUp = dirs.some(([dq, dr]) => {
+          const nb = byKey.get(hexKey(hex.q + dq, hex.r + dr));
+          return Boolean(nb && nb.heightLevel - hex.heightLevel >= 2);
+        });
+        if (hasSteepUp) {
+          expect(
+            hex.terrainFeature?.startsWith('hills_'),
+            `Hex (${hex.q},${hex.r}) junto a degrau >= 2 sem padding hills_*`
+          ).toBe(true);
+        }
+      }
+    }
+  });
 });

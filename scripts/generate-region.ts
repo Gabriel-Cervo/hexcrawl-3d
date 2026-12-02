@@ -322,14 +322,76 @@ function classifyTerrain(
     };
   }
 
-  // Vales baixos (0..1)
-  const valleys = ['trees_b_small', 'trees_a_small', 'trees_b_medium', null];
+  // Vales baixos (0..1) — sempre com alguma decoração sutil (regra do KayKit Usage Guide: sem hexes vazios/lisos)
+  const valleys = [
+    'trees_b_small',
+    'trees_a_small',
+    'trees_b_medium',
+    'hill_single_a',
+    'hill_single_b',
+    'hill_single_c',
+    'rock_a',
+    'rock_b',
+  ];
   return {
     baseTile: 'grass',
     baseRotation: rot,
     terrainFeature: valleys[Math.floor(h * valleys.length)],
     terrainRotation: rot2,
   };
+}
+
+const AXIAL_DIRECTIONS: Array<[number, number]> = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, -1],
+  [-1, 1],
+];
+
+/**
+ * Passagem de World Design (KayKit Usage Guide págs. 6 e 9):
+ * - Suaviza degraus de altura >= 2 entre hexágonos adjacentes usando colinas `hills_*`
+ *   como padding visual na base da subida.
+ * - Garante que nenhum hex de grama sem POI fique completamente vazio/liso.
+ */
+function applyWorldDesignPass(hexes: HexTile[]): void {
+  const byKey = new Map(hexes.map((h) => [hexKey(h.q, h.r), h]));
+
+  for (const hex of hexes) {
+    // Não sobrescreve POIs, água, estradas ou montanhas já definidas
+    if (hex.poiModel || hex.baseTile !== 'grass') continue;
+
+    let maxUpStep = 0;
+    for (const [dq, dr] of AXIAL_DIRECTIONS) {
+      const nb = byKey.get(hexKey(hex.q + dq, hex.r + dr));
+      if (nb && nb.heightLevel - hex.heightLevel > maxUpStep) {
+        maxUpStep = nb.heightLevel - hex.heightLevel;
+      }
+    }
+
+    const h = seededHash(hex.q + 11, hex.r - 7);
+    const rot = Math.floor(h * 6) % 6;
+
+    if (maxUpStep >= 2) {
+      // Padding visual com colinas (com e sem pinheiros) junto a degraus altos
+      const hillPadding = [
+        'hills_a_trees',
+        'hills_b_trees',
+        'hills_c_trees',
+        'hills_a',
+        'hills_b',
+        'hills_c',
+      ];
+      hex.terrainFeature = hillPadding[Math.floor(h * hillPadding.length)];
+      hex.terrainRotation = rot;
+    } else if (!hex.terrainFeature) {
+      const subtleDecor = ['hill_single_a', 'hill_single_b', 'trees_a_small', 'trees_b_small', 'rock_a'];
+      hex.terrainFeature = subtleDecor[Math.floor(h * subtleDecor.length)];
+      hex.terrainRotation = rot;
+    }
+  }
 }
 
 // ---------- Preset canônico: Arredores do Castelo de Valgris (Vosges / Yule) ----------
@@ -343,18 +405,23 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     Object.assign(target, updates);
   };
 
-  // Estrada sutil ligando Valgris ao Sul e Sudoeste
+  // Estrada medieval orgânica ligando Valgris (0,0) -> (0,1) -> Bosque do Gautier (-1,1) e Trilha da Caçada (-1,2)
+  // Convenção de rotações do KayKit (pág. 3 do Usage Guide):
+  //   road_m rot=2 -> sai para SE (0,1)
+  //   road_g rot=0 -> 3 saídas adjacentes: NW (0,0), W (-1,1), SW (-1,2)
+  //   road_m rot=3 -> sai para E (0,1)
+  //   road_m rot=4 -> sai para NE (0,1)
   patch(0, 1, {
-    baseTile: 'road_b',
-    baseRotation: 1,
+    baseTile: 'road_g',
+    baseRotation: 0,
     terrainFeature: 'trees_a_small',
     visibility: 'terrain',
   });
 
   // 1. Centro (0, 0) — Castelo de Valgris (base do grupo, revelado)
   patch(0, 0, {
-    baseTile: 'grass',
-    baseRotation: 0,
+    baseTile: 'road_m',
+    baseRotation: 2,
     terrainFeature: null,
     poiModel: 'castle_red',
     poiRotation: 0,
@@ -366,10 +433,10 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
       'Refúgio de arenito vermelho-acinzentado no alto da colina dos Vosges. Cozinha arrumada, Salão em recuperação e a Torre Pequena da Biblioteca Infinita.',
   });
 
-  // 2. Sudoeste (-1, 1) — Bosque do Gautier (já conhecido pelo grupo!)
+  // 2. Sudoeste (-1, 1) — Bosque do Gautier (já conhecido pelo grupo, conectado pela estrada!)
   patch(-1, 1, {
-    baseTile: 'grass',
-    baseRotation: 2,
+    baseTile: 'road_m',
+    baseRotation: 3,
     terrainFeature: 'trees_a_small',
     poiModel: 'lumbermill_yellow',
     poiRotation: 1,
@@ -397,10 +464,10 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     rumorDescription: 'O som constante de água caindo ecoa pelos vales ao norte do castelo.',
   });
 
-  // Pequeno trecho de rio e lago alpino ligando a Cachoeira ao Norte
+  // Riacho em curva fechada abraçando o lago (0,-2) e a Cachoeira (1,-2) ao norte sem ponta solta
   patch(0, -1, {
-    baseTile: 'river_a_curvy',
-    baseRotation: 1,
+    baseTile: 'river_c',
+    baseRotation: 5,
     terrainFeature: 'trees_a_small',
     visibility: 'hidden',
   });
@@ -445,10 +512,10 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     rumorDescription: 'Restos de um antigo pomar senhorial resistem num vale abrigado a leste.',
   });
 
-  // 6. Sul (-1, 2) — Trilha da Caçada
+  // 6. Sul (-1, 2) — Trilha da Caçada (conectada pela bifurcação em (0, 1)!)
   patch(-1, 2, {
-    baseTile: 'road_a',
-    baseRotation: 2,
+    baseTile: 'road_m',
+    baseRotation: 4,
     terrainFeature: 'trees_a_medium',
     poiModel: 'archery_green',
     poiRotation: 0,
@@ -563,6 +630,9 @@ async function main() {
       center.poiModel = 'castle_blue';
     }
   }
+
+  // Aplica boas práticas de World Design (padding de degraus com hills_* + zero hexes vazios)
+  applyWorldDesignPass(hexes);
 
   const mapData: HexMapData = {
     version: 1,

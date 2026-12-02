@@ -11,27 +11,52 @@ export interface AssetCatalogItem {
 const K = '/models/kaykit';
 
 export const BASE_TILES: AssetCatalogItem[] = [
+  // Base
   { id: 'grass', label: 'Campo / Grama', category: 'base', group: 'Terreno', path: `${K}/tiles/base/hex_grass.gltf` },
   { id: 'water', label: 'Lago / Água', category: 'base', group: 'Água', path: `${K}/tiles/base/hex_water.gltf` },
-  { id: 'river_a', label: 'Rio Reto', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_A.gltf` },
-  { id: 'river_a_curvy', label: 'Rio Sinuoso', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_A_curvy.gltf` },
-  { id: 'river_b', label: 'Rio Curva Aberta', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_B.gltf` },
-  { id: 'river_c', label: 'Rio Curva Fechada', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_C.gltf` },
-  { id: 'river_d', label: 'Rio Nascente / Lagoa', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_D.gltf` },
-  { id: 'river_e', label: 'Rio Forquilha', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_E.gltf` },
-  { id: 'river_crossing_a', label: 'Rio com Estrada', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_crossing_A.gltf` },
+
+  // Rios (Índice oficial A–L + cruzamentos)
+  { id: 'river_a', label: 'Rio Reto (A)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_A.gltf` },
+  { id: 'river_a_curvy', label: 'Rio Sinuoso (A)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_A_curvy.gltf` },
+  { id: 'river_b', label: 'Rio Curva Aberta 120° (B)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_B.gltf` },
+  { id: 'river_c', label: 'Rio Curva Fechada 60° (C)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_C.gltf` },
+  { id: 'river_d', label: 'Rio Confluência em Y (D)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_D.gltf` },
+  { id: 'river_e', label: 'Rio + Afluente Esq. (E)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_E.gltf` },
+  { id: 'river_f', label: 'Rio + Afluente Dir. (F)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_F.gltf` },
+  { id: 'river_g', label: 'Rio Enseada / Curva Larga (G)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_G.gltf` },
+  { id: 'river_h', label: 'Rio Cruzamento Largo (H)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_H.gltf` },
+  { id: 'river_i', label: 'Rio Canal Duplo (I)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_I.gltf` },
+  { id: 'river_j', label: 'Baía / Margem Reta (J)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_J.gltf` },
+  { id: 'river_k', label: 'Ponta de Terra na Água (K)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_K.gltf` },
+  { id: 'river_l', label: 'Lago com Cantos Verdes (L)', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_L.gltf` },
+  { id: 'river_crossing_a', label: 'Rio com Estrada A', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_crossing_A.gltf` },
+  { id: 'river_crossing_b', label: 'Rio com Estrada B', category: 'base', group: 'Água', path: `${K}/tiles/rivers/hex_river_crossing_B.gltf` },
+
+  // Margens / Costas
   { id: 'coast_a', label: 'Margem de Lago A', category: 'base', group: 'Água', path: `${K}/tiles/coast/hex_coast_A.gltf` },
   { id: 'coast_b', label: 'Margem de Lago B', category: 'base', group: 'Água', path: `${K}/tiles/coast/hex_coast_B.gltf` },
   { id: 'coast_c', label: 'Margem de Lago C', category: 'base', group: 'Água', path: `${K}/tiles/coast/hex_coast_C.gltf` },
-  { id: 'road_a', label: 'Estrada Reta', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_A.gltf` },
-  { id: 'road_b', label: 'Estrada Curva Aberta', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_B.gltf` },
-  { id: 'road_c', label: 'Estrada Curva Fechada', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_C.gltf` },
-  { id: 'road_d', label: 'Trilha / Fim de Estrada', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_D.gltf` },
-  { id: 'road_e', label: 'Encruzilhada em Y', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_E.gltf` },
-  { id: 'road_f', label: 'Encruzilhada em T', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_F.gltf` },
+  { id: 'coast_d', label: 'Margem de Lago D', category: 'base', group: 'Água', path: `${K}/tiles/coast/hex_coast_D.gltf` },
+  { id: 'coast_e', label: 'Margem de Lago E', category: 'base', group: 'Água', path: `${K}/tiles/coast/hex_coast_E.gltf` },
+
+  // Estradas (Índice oficial A–M)
+  { id: 'road_a', label: 'Estrada Reta (A)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_A.gltf` },
+  { id: 'road_b', label: 'Estrada Curva Aberta 120° (B)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_B.gltf` },
+  { id: 'road_c', label: 'Estrada Curva Fechada 60° (C)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_C.gltf` },
+  { id: 'road_d', label: 'Bifurcação em Y (D)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_D.gltf` },
+  { id: 'road_e', label: 'Junção em T Esq. (E)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_E.gltf` },
+  { id: 'road_f', label: 'Junção em T Dir. (F)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_F.gltf` },
+  { id: 'road_g', label: 'Curva Tripla (G)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_G.gltf` },
+  { id: 'road_h', label: 'Entroncamento 4 Vias (H)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_H.gltf` },
+  { id: 'road_i', label: 'Cruzamento Duplo (I)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_I.gltf` },
+  { id: 'road_j', label: 'Entroncamento Lateral (J)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_J.gltf` },
+  { id: 'road_k', label: 'Encruzilhada 5 Vias (K)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_K.gltf` },
+  { id: 'road_l', label: 'Encruzilhada 6 Vias (L)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_L.gltf` },
+  { id: 'road_m', label: 'Fim de Estrada / Trilha (M)', category: 'base', group: 'Estradas', path: `${K}/tiles/roads/hex_road_M.gltf` },
 ];
 
 export const TERRAIN_FEATURES: AssetCatalogItem[] = [
+  // Florestas
   { id: 'trees_a_large', label: 'Bosque Denso (Pinheiros)', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_A_large.gltf` },
   { id: 'trees_a_medium', label: 'Bosque Médio (Pinheiros)', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_A_medium.gltf` },
   { id: 'trees_a_small', label: 'Clareira (Pinheiros)', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_A_small.gltf` },
@@ -40,22 +65,34 @@ export const TERRAIN_FEATURES: AssetCatalogItem[] = [
   { id: 'trees_b_small', label: 'Pomar / Árvores Esparsas', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_B_small.gltf` },
   { id: 'trees_a_cut', label: 'Corte de Lenha (Pinheiros)', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_A_cut.gltf` },
   { id: 'trees_b_cut', label: 'Troncos Cortados (Carvalhos)', category: 'terrain', group: 'Florestas', path: `${K}/decoration/nature/trees_B_cut.gltf` },
+
+  // Colinas (ótimas para suavizar degraus de altura!)
   { id: 'hills_a_trees', label: 'Colinas Arborizadas A', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_A_trees.gltf` },
   { id: 'hills_b_trees', label: 'Colinas Arborizadas B', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_B_trees.gltf` },
   { id: 'hills_c_trees', label: 'Colinas Arborizadas C', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_C_trees.gltf` },
   { id: 'hills_a', label: 'Colinas Abertas A', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_A.gltf` },
   { id: 'hills_b', label: 'Colinas Abertas B', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_B.gltf` },
   { id: 'hills_c', label: 'Colinas Abertas C', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hills_C.gltf` },
+  { id: 'hill_single_a', label: 'Elevação Baixa A', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hill_single_A.gltf` },
+  { id: 'hill_single_b', label: 'Elevação Baixa B', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hill_single_B.gltf` },
+  { id: 'hill_single_c', label: 'Elevação Baixa C', category: 'terrain', group: 'Colinas', path: `${K}/decoration/nature/hill_single_C.gltf` },
+
+  // Montanhas
   { id: 'mountain_a_trees', label: 'Serra Arborizada A', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_A_grass_trees.gltf` },
   { id: 'mountain_b_trees', label: 'Serra Arborizada B', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_B_grass_trees.gltf` },
   { id: 'mountain_c_trees', label: 'Serra Arborizada C', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_C_grass_trees.gltf` },
   { id: 'mountain_a', label: 'Pico Rochoso A', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_A.gltf` },
   { id: 'mountain_b', label: 'Pico Rochoso B', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_B.gltf` },
   { id: 'mountain_c', label: 'Pico Rochoso C', category: 'terrain', group: 'Montanhas', path: `${K}/decoration/nature/mountain_C.gltf` },
+
+  // Detalhes e Água
   { id: 'rock_a', label: 'Rochedo A', category: 'terrain', group: 'Detalhes', path: `${K}/decoration/nature/rock_single_A.gltf` },
   { id: 'rock_b', label: 'Rochedo B', category: 'terrain', group: 'Detalhes', path: `${K}/decoration/nature/rock_single_B.gltf` },
-  { id: 'waterplant_a', label: 'Juncos / Margem', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterplant_A.gltf` },
-  { id: 'waterlily_a', label: 'Vitórias-régias / Lago', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterlily_A.gltf` },
+  { id: 'rock_c', label: 'Rochedo C', category: 'terrain', group: 'Detalhes', path: `${K}/decoration/nature/rock_single_C.gltf` },
+  { id: 'waterplant_a', label: 'Juncos / Margem A', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterplant_A.gltf` },
+  { id: 'waterplant_b', label: 'Juncos / Margem B', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterplant_B.gltf` },
+  { id: 'waterlily_a', label: 'Vitórias-régias / Lago A', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterlily_A.gltf` },
+  { id: 'waterlily_b', label: 'Vitórias-régias / Lago B', category: 'terrain', group: 'Água', path: `${K}/decoration/nature/waterlily_B.gltf` },
 ];
 
 export const POI_MODELS: AssetCatalogItem[] = [
