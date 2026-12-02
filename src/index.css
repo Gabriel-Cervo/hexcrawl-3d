@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --ui-surface: rgba(20, 27, 24, 0.9);
+  --ui-surface-strong: rgba(23, 32, 28, 0.96);
+  --ui-surface-subtle: rgba(34, 46, 40, 0.78);
+  --ui-surface-hover: rgba(243, 239, 230, 0.08);
+  --ui-border: rgba(226, 216, 195, 0.16);
+  --ui-divider: rgba(226, 216, 195, 0.12);
+  --ui-text: #f3efe6;
+  --ui-muted: #b5ae9d;
+  --ui-accent: #c9954c;
+  --ui-accent-hover: #d8a55d;
+  --ui-accent-soft: rgba(201, 149, 76, 0.18);
+  --ui-accent-text: #141b18;
+  --ui-segment-bg: rgba(255, 255, 255, 0.06);
+  --ui-segment-active: rgba(201, 149, 76, 0.24);
+  --ui-backdrop: rgba(10, 15, 13, 0.72);
+  --ui-shadow: 0 20px 44px rgba(5, 10, 8, 0.44), 0 1px 2px rgba(5, 10, 8, 0.28);
+  --ui-danger-bg: rgba(185, 58, 58, 0.18);
+  --ui-danger-border: rgba(239, 107, 107, 0.35);
+  --ui-danger-text: #fecaca;
+}
+
+[data-theme='light'] {
+  --ui-surface: rgba(247, 244, 237, 0.92);
+  --ui-surface-strong: rgba(251, 249, 244, 0.97);
+  --ui-surface-subtle: rgba(233, 227, 216, 0.72);
+  --ui-surface-hover: rgba(28, 25, 21, 0.07);
+  --ui-border: rgba(54, 48, 39, 0.18);
+  --ui-divider: rgba(54, 48, 39, 0.12);
+  --ui-text: #1c1915;
+  --ui-muted: #585046;
+  --ui-accent: #9b3123;
+  --ui-accent-hover: #83271b;
+  --ui-accent-soft: rgba(155, 49, 35, 0.11);
+  --ui-accent-text: #ffffff;
+  --ui-segment-bg: rgba(54, 48, 39, 0.08);
+  --ui-segment-active: #ffffff;
+  --ui-backdrop: rgba(24, 20, 14, 0.52);
+  --ui-shadow: 0 18px 40px rgba(24, 20, 14, 0.22), 0 1px 2px rgba(24, 20, 14, 0.12);
+  --ui-danger-bg: rgba(155, 49, 35, 0.1);
+  --ui-danger-border: rgba(155, 49, 35, 0.32);
+  --ui-danger-text: #83271b;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-panel {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ui-panel-strong {
+  background: var(--ui-surface-strong);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.ui-input {
+  background: var(--ui-surface-subtle);
+  border: 1px solid var(--ui-border);
+  color: var(--ui-text);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+}
+
+.ui-input::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.78;
+}
+
+.ui-btn-ghost {
+  color: var(--ui-text);
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-btn-ghost:hover {
+  background: var(--ui-surface-hover);
+}
+
+.ui-btn-accent {
+  background: var(--ui-accent);
+  color: var(--ui-accent-text);
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-btn-accent:hover:not(:disabled) {
+  background: var(--ui-accent-hover);
+}
+
+.ui-btn-accent:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-btn-accent:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.ui-divider {
+  background: var(--ui-divider);
+}
+
+@keyframes uiFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes uiFadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes uiModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-ui-up {
+  animation: uiFadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ui-right {
+  animation: uiFadeInRight 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ui-modal {
+  animation: uiModalPop 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ui-up,
+  .animate-ui-right,
+  .animate-ui-modal {
+    animation: none;
+  }
+  .ui-input,
+  .ui-btn-ghost,
+  .ui-btn-accent {
+    transition: none;
+  }
+}
+
+/* Scrollbar discreta nos painéis */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ui-border);
+  border-radius: 9999px;
+}
