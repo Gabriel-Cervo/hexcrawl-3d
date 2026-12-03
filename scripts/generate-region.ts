@@ -444,7 +444,7 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     visibility: 'populated',
     title: 'Bosque do Gautier',
     description:
-      'Clareira de carvoaria entre faias e pinheiros abaixo do castelo. Ponto de escambo de lenha, carvão e boatos das estradas com Gautier.',
+      'Clareira de carvoaria entre faias e pinheiros abaixo do castelo. Escambo de lenha, carvão, cogumelos secos, fitas vermelhas e boatos das estradas com Gautier.',
   });
 
   // 3. Atrás / Norte (1, -2) — Cachoeira e Lago
@@ -459,7 +459,7 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     visibility: 'hidden',
     title: 'Cachoeira e Lago',
     description:
-      'Lago gelado cercado de juncos e salgueiros aos pés de uma queda d’água dos Vosges. Água do solstício, pesca no gelo e uma passagem oculta na rocha.',
+      'Lago gelado cercado de cipós flexíveis, salgueiros e cogumelos úmidos aos pés de uma queda d’água dos Vosges. Água do solstício, pesca no gelo e uma passagem oculta na rocha.',
     rumorTitle: 'Águas ao Norte?',
     rumorDescription: 'O som constante de água caindo ecoa pelos vales ao norte do castelo.',
   });
@@ -480,7 +480,7 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     visibility: 'hidden',
   });
 
-  // 4. Oeste (-2, 0) — Bosque dos Carvalhos Pagãos
+  // 4. Oeste (-2, 0) — Bosque do Visco
   patch(-2, 0, {
     baseTile: 'grass',
     baseRotation: 3,
@@ -489,11 +489,11 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     poiRotation: 2,
     poiScale: 1.05,
     visibility: 'hidden',
-    title: 'Bosque dos Carvalhos Pagãos',
+    title: 'Bosque do Visco',
     description:
-      'Mata fechada de carvalhos centenários cobertos de visco e azevinho. No centro, um tronco antigo partido por raio marca o antigo rito de Yule.',
-    rumorTitle: 'Carvalhos Antigos?',
-    rumorDescription: 'Lenhadores evitam cortar árvores nas colinas a oeste do castelo.',
+      'Mata antiga de carvalhos e pinheiros carregados de visco, azevinho, musgos, pinhas e cipós. No centro, um grande tronco partido por raio marca o bosque.',
+    rumorTitle: 'Mata Fechada a Oeste?',
+    rumorDescription: 'Lenhadores evitam cortar árvores nas colinas antigas a oeste do castelo.',
   });
 
   // 5. Leste (2, 0) — Pomar Velho e Colmeias
@@ -507,7 +507,7 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     visibility: 'hidden',
     title: 'Pomar Velho e Colmeias',
     description:
-      'Antigo pomar de macieiras retorcidas e colmeias de palha ainda de pé. Fonte de mel de inverno, cera de abelha e maçãs secas.',
+      'Antigo pomar de macieiras, nogueiras e colmeias de palha ainda de pé. Fonte de mel de inverno, cera de abelha, maçãs tardias e nozes.',
     rumorTitle: 'Pomar Abandonado?',
     rumorDescription: 'Restos de um antigo pomar senhorial resistem num vale abrigado a leste.',
   });
@@ -528,7 +528,72 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     rumorDescription: 'Rastros pesados cruzam a mata ao sul em busca de bolotas sob a neve.',
   });
 
-  // 7. Sudeste mais longe (1, 3) — Ruínas de Monet (anel 4, ~12 km!)
+  // 7. Sudoeste afastado (-4, 4) — Saint-Benoît-des-Bois (anel 4, ~12 km, bem longe de Monet)
+  patch(-4, 4, {
+    baseTile: 'grass',
+    baseRotation: 2,
+    terrainFeature: 'trees_b_small',
+    poiModel: 'tavern_red',
+    poiRotation: 1,
+    poiScale: 0.86,
+    visibility: 'hidden',
+    title: 'Saint-Benoît-des-Bois',
+    description:
+      'Vilarejo vivo no vale a sudoeste, com moinho, taverna e fazendas. Lugar de comércio e escambo de farinha, leite, fitas vermelhas, frutas trazidas por mascates e notícias da região.',
+    rumorTitle: 'Vilarejo no Vale?',
+    rumorDescription: 'Fumaça de chaminés e o ritmo de um moinho vêm de um vale habitado bem a sudoeste.',
+  });
+
+  // 8. Nordeste afastado (4, -4) — Priorado de Saint-Laurent (anel 4, ~12 km)
+  patch(4, -4, {
+    baseTile: 'grass',
+    baseRotation: 0,
+    terrainFeature: 'trees_a_small',
+    poiModel: 'church_blue',
+    poiRotation: 3,
+    poiScale: 0.86,
+    visibility: 'hidden',
+    title: 'Priorado de Saint-Laurent',
+    description:
+      'Pequeno priorado de pedra nas colinas ao nordeste. Os monges produzem velas e ervas medicinais, guardam especiarias raras (canela e cravo) e preservam manuscritos antigos.',
+    rumorTitle: 'Sino nas Colinas?',
+    rumorDescription: 'Nos dias claros, o toque distante de um sino ecoa das colinas a nordeste.',
+  });
+
+  // 9. Noroeste afastado (-1, -3) — Mina Velha de Ferro (anel 4, ~12 km, risco alto — bandidos)
+  patch(-1, -3, {
+    baseTile: 'grass',
+    baseRotation: 4,
+    terrainFeature: 'rock_b',
+    poiModel: 'mine_red',
+    poiRotation: 2,
+    poiScale: 0.88,
+    heightLevel: Math.max(3, byKey.get('-1,-3')?.heightLevel ?? 3),
+    visibility: 'hidden',
+    title: 'Mina Velha de Ferro',
+    description:
+      'Antiga mina encravada nas serras a noroeste, hoje ocupada e vigiada por bandidos armados. Área de alto risco — retomar o local garantiria ferro e minérios para o castelo.',
+    rumorTitle: 'Mina nas Serras?',
+    rumorDescription: 'Corre o boato de que salteadores tomaram uma antiga mina de ferro nas encostas a noroeste.',
+  });
+
+  // 10. Sul-Sudoeste afastado (-2, 3) — Fazenda Queimada (anel 3, ~9 km)
+  patch(-2, 3, {
+    baseTile: 'grass',
+    baseRotation: 4,
+    terrainFeature: 'trees_b_cut',
+    poiModel: 'ruins_destroyed',
+    poiRotation: 4,
+    poiScale: 0.9,
+    visibility: 'hidden',
+    title: 'Fazenda Queimada',
+    description:
+      'Estância incendiada nos campos ao sul-sudoeste, ao longo da antiga trilha que descia para Monet. Paredes enegrecidas guardam vestígios de alguém que investigava a região recentemente.',
+    rumorTitle: 'Fazenda em Ruínas?',
+    rumorDescription: 'Restos carbonizados de uma fazenda marcam o caminho antigo entre o vale e Monet.',
+  });
+
+  // 11. Sudeste mais longe (1, 3) — Ruínas de Monet (anel 4, ~12 km, único rumor inicial!)
   patch(1, 3, {
     baseTile: 'grass',
     baseRotation: 0,
@@ -539,10 +604,10 @@ function applyVosgesCampaignPOIs(hexes: HexTile[]): void {
     visibility: 'rumored',
     title: 'Ruínas de Monet',
     description:
-      'Antigo povoado arruinado e silencioso além das colinas a sudeste. Guarda adegas antigas, ferramentas de forja e perigos sob a neve.',
+      'Antigo povoado arruinado e silencioso além das colinas a sudeste. Guarda adegas antigas, especiarias seladas, ferramentas de forja e perigos sob a neve.',
     rumorTitle: 'Ruínas de Monet (Boato)',
     rumorDescription:
-      'Gautier comentou sobre um povoado arruinado bem mais a sudeste — rico em sucata e vinho velho, mas ninguém volta de lá à noite.',
+      'Gautier comentou sobre um povoado saqueado há décadas bem mais a sudeste — rico em sucata, adegas e ferramentas, mas ninguém volta de lá vivo.',
   });
 }
 

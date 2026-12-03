@@ -134,6 +134,14 @@ describe('Sanitização Anti-Spoiler (4 estados de Fog of War)', () => {
     expect(byKey.get('-2,0')?.title).toBe('');
     expect(byKey.get('2,0')?.title).toBe('');
     expect(byKey.get('-1,2')?.title).toBe('');
+    expect(byKey.get('-4,4')?.title).toBe('');
+    expect(byKey.get('-4,4')?.poiModel).toBeNull();
+    expect(byKey.get('4,-4')?.title).toBe('');
+    expect(byKey.get('4,-4')?.poiModel).toBeNull();
+    expect(byKey.get('-1,-3')?.title).toBe('');
+    expect(byKey.get('-1,-3')?.poiModel).toBeNull();
+    expect(byKey.get('-2,3')?.title).toBe('');
+    expect(byKey.get('-2,3')?.poiModel).toBeNull();
     expect(byKey.get('1,3')?.visibility).toBe('rumored');
     expect(byKey.get('1,3')?.poiModel).toBeNull();
     expect(byKey.get('1,3')?.title).toContain('Ruínas de Monet');
@@ -195,14 +203,18 @@ describe('Integridade do Mapa Gerado dos Vosges', () => {
     }
   });
 
-  it('possui os 7 locais da campanha nos setores corretos', () => {
+  it('possui os 11 locais da campanha nos setores corretos', () => {
     const byKey = new Map(vosgesMap.hexes.map((h) => [hexKey(h.q, h.r), h]));
     expect(byKey.get('0,0')?.title).toBe('Castelo de Valgris');
     expect(byKey.get('-1,1')?.title).toBe('Bosque do Gautier');
     expect(byKey.get('1,-2')?.title).toBe('Cachoeira e Lago');
-    expect(byKey.get('-2,0')?.title).toBe('Bosque dos Carvalhos Pagãos');
+    expect(byKey.get('-2,0')?.title).toBe('Bosque do Visco');
     expect(byKey.get('2,0')?.title).toBe('Pomar Velho e Colmeias');
     expect(byKey.get('-1,2')?.title).toBe('Trilha da Caçada');
+    expect(byKey.get('-4,4')?.title).toBe('Saint-Benoît-des-Bois');
+    expect(byKey.get('4,-4')?.title).toBe('Priorado de Saint-Laurent');
+    expect(byKey.get('-1,-3')?.title).toBe('Mina Velha de Ferro');
+    expect(byKey.get('-2,3')?.title).toBe('Fazenda Queimada');
     expect(byKey.get('1,3')?.title).toBe('Ruínas de Monet');
   });
 

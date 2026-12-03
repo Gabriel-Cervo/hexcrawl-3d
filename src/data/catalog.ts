@@ -122,11 +122,12 @@ export const POI_MODELS: AssetCatalogItem[] = [
   { id: 'church_blue', label: 'Capela / Abadia (Azul)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/blue/building_church_blue.gltf`, defaultScale: 0.85 },
   { id: 'church_yellow', label: 'Capela / Abadia (Dourada)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/yellow/building_church_yellow.gltf`, defaultScale: 0.85 },
   { id: 'ruins_destroyed', label: 'Ruínas Destruídas', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/neutral/building_destroyed.gltf`, defaultScale: 0.95 },
-  { id: 'mine_blue', label: 'Gruta / Mina na Rocha', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/blue/building_mine_blue.gltf`, defaultScale: 0.88 },
+  { id: 'mine_blue', label: 'Gruta / Mina na Rocha (Azul)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/blue/building_mine_blue.gltf`, defaultScale: 0.88 },
+  { id: 'mine_red', label: 'Mina Ocupada / Rocha (Vermelha)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/red/building_mine_red.gltf`, defaultScale: 0.88 },
   { id: 'well_blue', label: 'Fonte / Poço Sagrado', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/blue/building_well_blue.gltf`, defaultScale: 0.95 },
   { id: 'archery_green', label: 'Campo de Caça (Verde)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/green/building_archeryrange_green.gltf`, defaultScale: 0.85 },
   { id: 'tent_camp', label: 'Acampamento / Tenda', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/decoration/props/tent.gltf`, defaultScale: 1.45 },
-  { id: 'pagan_grove', label: 'Bosque Pagão (Carvalho Cortado)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/decoration/nature/trees_B_cut.gltf`, defaultScale: 1.08 },
+  { id: 'pagan_grove', label: 'Bosque Antigo (Carvalho Cortado)', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/decoration/nature/trees_B_cut.gltf`, defaultScale: 1.08 },
   { id: 'bridge_stone', label: 'Ponte de Pedra', category: 'poi', group: 'Ruínas & Marcos', path: `${K}/buildings/neutral/building_bridge_A.gltf`, defaultScale: 0.9 },
 ];
 
